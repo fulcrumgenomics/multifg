@@ -8,7 +8,7 @@ def multifg_multiqc_plugin_start() -> None:
 
     version: str = importlib.metadata.version("multifg")
 
-    setattr(config, "multifg_version", version)  # noqa: B010
+    config.software_versions["multifg_version"] = version  # noqa: B010
 
     log = logging.getLogger("multiqc")
 
