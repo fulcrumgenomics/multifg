@@ -3,7 +3,7 @@ name = "multifg"
 version = "0.1.0"
 description = "A MultiQC plugin and template for Fulcrum Genomics LLC."
 authors = [{ name = "Fulcrum Genomics LLC", email = "contact@fulcrumgenomics.com" }]
-license = "Proprietary"
+license = "MIT"
 readme = "README.md"
 keywords = ["bioinformatics", "multiqc"]
 include = ["CONTRIBUTING.md", "LICENSE"]
@@ -14,6 +14,7 @@ classifiers = [
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
