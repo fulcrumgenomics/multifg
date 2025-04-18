@@ -20,20 +20,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Python ${{ matrix.PYTHON_VERSION }}
-        uses: actions/setup-python@v5
-        with:
-          cache: 'poetry'
-          python-version: ${{ matrix.PYTHON_VERSION }}
-
       - name: Install and configure Poetry
         uses: snok/install-poetry@v1
         with:
           version: ${{ env.POETRY_VERSION }}
           installer-parallel: true
 
-      - name: Install the library
-        run: poetry install -v || poetry install -vvv
+      - name: Install Python ${{ matrix.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          cache: 'poetry'
+          python-version: ${{ matrix.PYTHON_VERSION }}
 
       - name: Test the library
         run: poetry task check-all
