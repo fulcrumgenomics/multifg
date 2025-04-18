@@ -3,7 +3,7 @@
 ## Development Installation
 
 Install the Python package and dependency management tool [`poetry`](https://python-poetry.org/docs/#installation) using official documentation.
-You must have Python 3.11 or greater available on your system path, which could be managed by [`mamba`](https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html), [`pyenv`](https://github.com/pyenv/pyenv), or another package manager. 
+You must have Python 3.10 or greater available on your system path, which could be managed by [`mamba`](https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html), [`pyenv`](https://github.com/pyenv/pyenv), or another package manager. 
 Finally, install the dependencies of the project with:
 
 ```console
@@ -33,7 +33,7 @@ poetry run pytest
 To check the typing in the codebase, run:
 
 ```console
-poetry run mypy
+poetry run mypy && poetry run basedpyright
 ```
 
 To generate a code coverage report after testing locally, run:
