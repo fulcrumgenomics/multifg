@@ -1,0 +1,313 @@
+/* fulcrum blue #164877 */
+/* fulcrum green #6fa537 */
+/* fulcrum navy #0d0a24 */
+/** https://m2.material.io/design/color/dark-theme.html#ui-application */
+/** https://colorffy.com/dark-theme-generator?colors=6fa537-0d0a24 */
+:root {
+    --color-primary-a0: #6fa537;
+    --color-primary-a10: #80af4e;
+    --color-primary-a20: #90b965;
+    --color-primary-a30: #a0c37a;
+    --color-primary-a40: #b0cd90;
+    --color-primary-a50: #c0d7a6;
+
+    --color-surface-a0: #0d0a24;
+    --color-surface-a10: #232339;
+    --color-surface-a20: #3b3a4f;
+    --color-surface-a30: #545365;
+    --color-surface-a40: #6e6d7d;
+    --color-surface-a50: #8a8896;
+}
+body {
+    font-family: "Plus Jakarta Sans", "Roboto", "-apple-system", "Segoe UI", "sans-serif";
+    color: #fff;
+    background-color: var(--color-surface-a0);
+}
+a {
+    color: var(--color-primary-a0);
+}
+code {
+    background-color: #f3f3f3;
+    color: #666;
+}
+kbd {
+    background-color: var(--color-surface-a10);
+    color: var(--color-primary-a0);
+}
+@media only screen and (min-width: 768px) {
+    .side-nav {
+        border-right: 1px solid #fff;
+    }
+}
+.side-nav-wrapper {
+    background-color: var(--color-surface-a10);
+}
+.side-nav h1 {
+    border-bottom: 1px solid var(--color-surface-a10);
+}
+.side-nav h1 .side-nav-banner-fulcrum {
+    height: 70px;
+}
+.side-nav .side-nav-title a {
+    color: #6fa537;
+}
+.side-nav .mqc_loading_warning {
+    border-bottom: 1px solid var(--color-surface-a10);
+    color: #ca424c;
+}
+.side-nav p {
+    color: #fff;
+}
+.side-nav ul.mqc-nav {
+    border-bottom: 1px solid #fff;
+}
+#side-nav-handle {
+    border: 1px solid #fff;
+    background-color: var(--color-surface-a10);
+    color: #fff;
+}
+#side-nav-handle .glyphicon-triangle-right {
+    color: #fff;
+}
+.side-nav .navbar-toggle {
+    background-color: #ddd;
+    border-color: #fff;
+}
+.side-nav .navbar-toggle:hover,
+.side-nav .navbar-toggle:focus,
+.side-nav .navbar-toggle:active {
+    background-color: var(--color-surface-a10);
+}
+.side-nav .navbar-toggle .icon-bar {
+    background-color: var(--color-surface-a10);
+}
+.side-nav .mqc-nav a.nav-l2 {
+    padding: 5px 10px 5px 15px;
+    border-top: 1px solid var(--color-surface-a30);
+    color: #fff;
+}
+.side-nav .mqc-nav a.nav-l1 {
+    border-top: 1px solid var(--color-surface-a40);
+}
+.report_comment,
+.mqc-section-comment {
+    border-left: 5px solid #8eb9dd;
+    background-color: #e8f1f8;
+}
+.footer {
+    background-color: var(--color-surface-a10);
+    border-top: 1px solid #fff;
+    color: #fff;
+}
+.footer a {
+    color: #6fa537;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-surface-a30);
+}
+::-webkit-scrollbar-thumb:active {
+    background: var(--color-surface-a50);
+}
+.hc_handle span {
+    background-color: var(--color-surface-a10);
+}
+@media only screen and (max-width: 768px) {
+    .mqc-toolbox {
+        background-color: var(--color-surface-a10);
+        border-bottom: 1px solid #fff;
+    }
+}
+@media only screen and (min-width: 768px) {
+    .mqc-toolbox-wrapper {
+        background-color: var(--color-surface-a10);
+        border-left: 1px solid #fff;
+    }
+}
+.mqc-toolbox-label {
+    background-color: var(--color-surface-a10);
+    color: #fff;
+}
+.mqc-toolbox-label:hover,
+.mqc-toolbox-label:focus,
+.mqc-toolbox-label:active {
+    color: var(--color-surface-a20);
+}
+.mqc-toolbox-header {
+    border-bottom: 1px solid #fff;
+}
+.mqc-toolbox-buttons li a {
+    color: #6fa537;
+    background-color: var(--color-surface-a10);
+    border-right: 1px solid #fff;
+}
+.mqc-toolbox-buttons li a:hover,
+.mqc-toolbox-buttons li a.active {
+    color: var(--color-primary-a0);
+    background-color: var(--color-surface-a10);
+    border: 1px solid #fff;
+}
+.mqc-toolbox-buttons li .in_use {
+    color: var(--color-primary-a0);
+    border: 3px solid #5bc0de;
+    border-right: 1px solid #0d0a24;
+}
+.mqc-toolbox-buttons li a.active {
+    border-right: 1px solid #0d0a24;
+}
+.mqc-toplink,
+.mqc-toplink:visited {
+    background-color: var(--color-surface-a10);
+    color: #fff;
+}
+.mqc-toplink:hover,
+.mqc-toplink:focus {
+    color: var(--color-primary-a20);
+}
+.mqc_filters li:hover {
+    background-color: #dedede;
+}
+.mqc_switch_wrapper .mqc_switch {
+    border: 1px solid #fff;
+    background-color: var(--color-surface-a10);
+}
+.mqc_switch_wrapper .off::after,
+.mqc_switch_wrapper .on::before {
+    border: 6px solid #fff;
+}
+.mqc_switch_wrapper .on {
+    background-color: #5bc0de;
+    color: #fff;
+}
+.mqc_filter_section hr {
+    border-top: 1px solid #fff;
+}
+.mqc_filter_section p {
+    color: #666;
+}
+.mqc_filter_section .text-danger {
+    color: #a94442;
+}
+.mqc_filter_section p a {
+    color: #6fa537;
+}
+.mqc_filter_section p .btn {
+    color: var(--color-primary-a0);
+}
+.mqc_filter_section .text-success {
+    color: #3c763d;
+}
+#mqc_renamesamples_bulk_collapse {
+    border-top: 1px solid #fff;
+}#mqc_renamesamples_bulk_form textarea {
+    color: #fff;
+}
+.f_text {
+    border-bottom: 1px solid #fff;
+}
+.f_text:focus {
+    background-color: var(--color-surface-a20);
+}
+#mqc_exportplots blockquote {
+    border-left: 2px solid #fffccc;
+    color: #666;
+}
+#mqc_exportplots .nav-tabs {
+    border-color: #fffccc;
+}
+#mqc_exportplots .nav-tabs li a {
+    background-color: var(--color-surface-a10);
+    border-color: #fffccc;
+    color: #fff;
+}
+#mqc_exportplots .nav-tabs li.active a {
+    background-color: var(--color-surface-a10);
+    color: #6fa537;
+}
+#mqc-save-success {
+    color: #3c763d;
+    background-color: var(--color-surface-a10);
+}
+#mqc-cleared-success {
+    color: #a94442;
+    background-color: var(--color-surface-a10);
+}
+#mqc_about blockquote {
+    border-left: 2px solid #fffccc;
+    color: #666;
+}
+.table.mqc_table > thead > tr > th {
+    -webkit-box-shadow: inset 0px -2px 0px 0 #ddd;
+    -moz-box-shadow: inset 0px -2px 0px 0 #ddd;
+    box-shadow: inset 0px -2px 0px 0 #ddd;
+}
+.mqc_table thead th,
+.mqc_table thead td {
+    background-color: var(--color-surface-a10);
+}
+.mqc_table thead th.tablesorter-headerAsc,
+.mqc_table thead th.tablesorter-headerDesc {
+    background-color: var(--color-surface-a10);
+    color: #1ca8dd;
+    border-bottom: 2px solid #1ca8dd;
+}
+.mqc-table-expand {
+    color: #fff;
+    background-color: var(--color-surface-a10);
+}
+.mqc-table-expand:hover,
+.mqc-table-expand:focus,
+.mqc-table-expand:active {
+    background-color: var(--color-surface-a10);
+}
+tbody .sorthandle {
+    color: #fff;
+}
+.mqc_config_modal_table tbody .sorthandle {
+    color: #fff;
+}
+.mqc_table .bar {
+    background-color: var(--color-surface-a10);
+}
+.mqc_mplplot {
+    border: 1px solid #0d0a24;
+}
+.hc-plot.not_rendered {
+    background-color: var(--color-surface-a10);
+}
+.hc-plot.not_rendered small {
+    color: #fff;
+}
+.hc-plot-wrapper {
+    border: 1px solid #0d0a24;
+}
+.hc-plot-handle {
+    background-color: var(--color-surface-a10);
+    cursor: row-resize;
+    border-top: 1px solid #0d0a24;
+    border-bottom: 2px solid white;
+}
+.hc-plot-handle span {
+    background-color: var(--color-surface-a10);
+}
+.hc-plot-handle:hover {
+    background-color: #cdcdcd;
+}
+.hc-plot-handle:hover span {
+    background-color: var(--color-surface-a10);
+}
+.beeswarm-hovertext {
+    border-left: 2px solid #46b8da;
+    border-bottom: 1px solid #0d0a24;
+    background-color: #d9edf7;
+    color: #31708f;
+}
+.beeswarm-plot:nth-child(odd) {
+    background-color: var(--color-surface-a10);
+}
+.mqc_versions_table tbody:nth-child(even) {
+    background-color: #f2f2f2;
+}
+.created-with-multiqc {
+    color: #ffffff;
+    font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif;
+}

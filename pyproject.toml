@@ -1,52 +1,109 @@
-[tool.poetry]
-name          = "fgqc"
-version       = "0.1.0"
-description   = "A MultiQC plugin and template for Fulcrum Genomics LLC"
-readme        = "README.md"
-authors       = ["Fulcrum Genomics LLC <contact@fulcrumgenomics.com>"]
-license       = "Proprietary"
-homepage      = "https://github.com/fulcrumgenomics/fgqc"
-repository    = "https://github.com/fulcrumgenomics/fgqc"
-documentation = "https://github.com/fulcrumgenomics/fgqc"
-classifiers   = [
+[project]
+name = "multifg"
+version = "0.1.0"
+description = "A MultiQC plugin and template for Fulcrum Genomics LLC."
+authors = [{ name = "Fulcrum Genomics LLC", email = "contact@fulcrumgenomics.com" }]
+license = "Proprietary"
+readme = "README.md"
+keywords = ["bioinformatics", "multiqc"]
+include = ["CONTRIBUTING.md", "LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["kaleido>=0.2.1", "multiqc>=1.19"]
+classifiers = [
     "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: File Formats",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
 ]
 
-[tool.poetry.dependencies]
-python    = "^3.11"
-defopt    = "^6.4.0"
+[project.urls]
+"homepage" = "https://github.com/fulcrumgenomics/multifg"
+"repository" = "https://github.com/fulcrumgenomics/multifg"
+"Bug Tracker" = "https://github.com/fulcrumgenomics/multifg/issues"
+
+[project.entry-points."multiqc.hooks.v1"]
+"execution_start" = "multifg.plugin:multifg_multiqc_plugin_start"
+
+[project.entry-points."multiqc.templates.v1"]
+"fulcrum" = "multifg.templates.fulcrum"
+
+[tool.poetry]
+requires-poetry = ">=2.0"
+
+[tool.poetry.requires-plugins]
+poethepoet = ">=0.33.0"
 
 [tool.poetry.group.dev.dependencies]
-mypy        = "^1.5.1"
-pytest      = "^7.4.4"
-pytest-cov  = "^4.1.0"
-pytest-mypy = "^0.10.3"
-pytest-ruff = "^0.3.1"
-ruff        = "0.3.3"
+basedpyright = "^1.28"
+mypy = "^1.15"
+pytest = "^8.3"
+pytest-cov = "^6.0"
+ruff = "^0.11.6"
 
-[tool.poetry.group.ipython]
-optional = true
+[tool.poe]
+poetry_command = "task"
 
-[tool.poetry.group.ipython.dependencies]
-ipython = "^8.24.0"
-ipdb    = "^0.13.13"
+[tool.poe.tasks]
+fix-format = "ruff format"
+fix-lint = "ruff check --fix"
 
-[tool.poetry.scripts]
-fgqc = "fgqc.main:run"
+fix-all.ignore_fail = "return_non_zero"
+fix-all.sequence = ["fix-format", "fix-lint"]
 
-[tool.poetry.urls]
-"Bug Tracker" = "https://github.com/fulcrumgenomics/fgqc/issues"
+check-lock = "poetry check --lock"
+check-format = "ruff format --check --diff"
+check-lint = "ruff check"
+check-tests = "pytest"
+
+_check-mypy = "mypy"
+_check-pyright = "basedpyright"
+check-typing.sequence = ["_check-mypy", "_check-pyright"]
+
+check-all.ignore_fail = "return_non_zero"
+check-all.sequence = [
+    "check-lock",
+    "check-format",
+    "check-lint",
+    "check-tests",
+    "check-typing"
+]
+
+fix-and-check-all.ignore_fail = "return_non_zero"
+fix-and-check-all.sequence = [
+    "fix-all",
+    "check-all"
+]
 
 [build-system]
-requires      = ["poetry-core>=1.6"]
+requires      = ["poetry-core>=1.8"]
 build-backend = "poetry.core.masonry.api"
 
+[tool.pytest.ini_options]
+minversion = "7.4"
+addopts    = [
+    "--color=yes",
+    "--cov-fail-under=80",
+    "--cov-report=term-missing",
+    "--cov",
+    "--cov=multifg",
+    "--import-mode=importlib",
+]
+
 [tool.mypy]
-python_version              = "3.11"
-strict_optional             = false
+files                       = ["multifg/", "tests/"]
+strict_optional             = true
 strict_equality             = true
 check_untyped_defs          = true
 disallow_incomplete_defs    = true
@@ -60,53 +117,87 @@ warn_return_any             = true
 warn_unreachable            = true
 warn_unused_configs         = true
 warn_unused_ignores         = true
-enable_error_code           = "ignore-without-code"
-
-[[tool.mypy.overrides]]
-module = "defopt"
-ignore_missing_imports = true
-
-[tool.pytest.ini_options]
-minversion = "7.4"
-addopts    = [
-    "--color=yes",
-    "--import-mode=importlib",
-    "--cov",
-    "--mypy",
-    "--ruff"
+enable_error_code           = [
+    "ignore-without-code",
+    "possibly-undefined",
 ]
 
+[[tool.mypy.overrides]]
+module = ".conftest"
+ignore_missing_imports = true
+
+[tool.pyright]
+include = ["multifg/"]
+failOnWarnings = false
+reportAny = false
+pythonVersion = "3.10"
+
 [tool.ruff]
+exclude        = [".css", ".html", ".svg"]
 line-length    = 100
-target-version = "py311"
+target-version = "py310"
 output-format  = "full"
+preview        = true
 
 [tool.ruff.lint]
 select    = [
-    "C901",  # McCabe complexity
-    "B",     # bugbear
-    "D",     # pydocstyle (docstrings. We have the "google" convention enabled)
-    "D204",  # Blank line between class docstring and first (__init__) method
-    "D213",  # Summary line should be located on the line after opening quotes
-    "D401",  # Summary line should be in imperative tense.
-    "E",     # pycodestyle errors
-    "F",     # pyflakes
-    "I",     # isort
-    "N",     # PEP8 naming
-    "W",     # pycodestyle warnings
-    "Q"      # flake8-quotes
+    "ARG",    # Unused arguments
+    "C901",   # McCabe complexity
+    "B",      # bugbear
+    "D",      # pydocstyle (docstrings. We have the "google" convention enabled)
+    "D204",   # Blank line between class docstring and first (__init__) method
+    "D213",   # Summary line should be located on the line after opening quotes
+    "E",      # pycodestyle errors
+    "LOG",    # flake8-logging
+    "LOG015", # (preview rule) Prohibit calls to the root logger
+    "F",      # pyflakes
+    "I",      # isort
+    "N",      # PEP8 naming
+    "W",      # pycodestyle warnings
+    "Q",      # flake8-quotes
 ]
 ignore    = [
     "E203",
     "E701",
-    "D212",  # summary line should be located on the same line as opening quotes
+    "D213",  # summary line should be located on the line after opening quote
     "D100",  # missing docstring in public module
     "D104",  # missing docstring in public package
 ]
 unfixable = ["B"]
+preview = true
 
 [tool.ruff.lint.isort]
 force-single-line = true
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
+
+[tool.git-cliff.changelog]
+header = ""
+trim = true
+body = """
+{% for group, commits in commits | group_by(attribute="group") %}
+    ## {{ group | upper_first }}
+    {% for commit in commits %}
+        - {{ commit.message | upper_first }} ({{ commit.id | truncate(length=8, end="") }})\
+    {% endfor %}
+{% endfor %}\n
+"""
+
+[tool.git-cliff.git]
+conventional_commits = true
+commit_parsers = [
+    { message = "^.+!:*", group = "Breaking"},
+    { message = "^security*", group = "Security"},
+    { message = "^feat*", group = "Features"},
+    { message = "^fix*", group = "Bug Fixes"},
+    { message = "^docs*", group = "Documentation"},
+    { message = "^perf*", group = "Performance"},
+    { message = "^refactor*", group = "Refactor"},
+    { message = "^style*", group = "Styling"},
+    { message = "^test*", group = "Testing"},
+    { message = "^chore\\(release\\):*", skip = true},
+    { message = "^chore*", group = "Miscellaneous Tasks"},
+    { body = ".*security", group = "Security"}
+]
+filter_commits = false

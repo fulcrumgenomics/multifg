@@ -1,49 +1,30 @@
-# fgqc
+# multifg
 
-[![CI](https://github.com/fulcrumgenomics/fgqc/actions/workflows/python_package.yml/badge.svg?branch=main)](https://github.com/fulcrumgenomics/fgqc/actions/workflows/python_package.yml?query=branch%3Amain)
-[![Python Versions](https://img.shields.io/badge/python-3.11_|_3.12-blue)](https://github.com/fulcrumgenomics/fgqc)
-[![MyPy Checked](http://www.mypy-lang.org/static/mypy_badge.svg)](http://mypy-lang.org/)
+[![PyPi Release](https://badge.fury.io/py/multifg.svg)](https://badge.fury.io/py/multifg)
+[![CI](https://github.com/fulcrumgenomics/multifg/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/fulcrumgenomics/multifg/actions/workflows/tests.yml?query=branch%3Amain)
+[![Python Versions](https://img.shields.io/badge/python-3.10_|_3.11_|_3.12_|_3.13-blue)](https://github.com/fulcrumgenomics/multifg)
+[![basedpyright](https://img.shields.io/badge/basedpyright-checked-42b983)](https://docs.basedpyright.com/latest/)
+[![mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://mypy-lang.org/)
+[![Poetry](https://img.shields.io/endpoint?url=https://python-poetry.org/badge/v0.json)](https://python-poetry.org/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://docs.astral.sh/ruff/)
 
-A MultiQC plugin and template for Fulcrum Genomics LLC
 
-## Quick setup
+A MultiQC plugin and template for Fulcrum Genomics LLC.
 
-Install the required Python version and `poetry` into your environment manager of choice, e.g.
+## Installation
 
-```console
-$ mamba create -n fgqc python=3.11 poetry
-$ mamba activate fgqc
-```
-
-Note: the `virtualenvs.create false` setting in `poetry.toml` stops poetry from creating new virtual environments and forces it to use the active conda environment instead.
-This can be set once per machine/user and stored in the user's poetry configuration with:
-
-```sh
-$ poetry config settings.virtualenvs.create false
-```
-
-Install `fgqc` with `poetry`.
+The package can be installed with `pip`:
 
 ```console
-$ poetry install
+pip install multifg
 ```
 
-Use `poetry` to format, lint, and test your code.
-Note that `poetry run pytest` will run `mypy` and `ruff` code checks in addition to `pytest` unit tests, and will provide a unit test coverage report.
+## Using the MultiQC Template
 
 ```console
-$ poetry run pytest 
+multiqc --template fulcrum ./path-to-data
 ```
 
-However, `pytest` will neither run the ruff formatter nor apply `ruff`'s automatic lint fixes, which can be done by calling `ruff` directly. 
+## Development and Testing
 
-```console
-$ poetry run ruff format && poetry run ruff check --fix
-```
-
-Use `fgqc` at the CLI:
-
-```console
-$ fgqc hello --name Fulcrum
-```
+See the [contributing guide](./CONTRIBUTING.md) for more information.

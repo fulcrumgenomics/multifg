@@ -1,0 +1,39 @@
+name: tests
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "!**"
+  workflow_call:
+
+env:
+  POETRY_VERSION: 2.1.1
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        PYTHON_VERSION: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Python ${{ matrix.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          cache: 'poetry'
+          python-version: ${{ matrix.PYTHON_VERSION }}
+
+      - name: Install and configure Poetry
+        uses: snok/install-poetry@v1
+        with:
+          version: ${{ env.POETRY_VERSION }}
+          installer-parallel: true
+
+      - name: Install the library
+        run: poetry install -v || poetry install -vvv
+
+      - name: Test the library
+        run: poetry task check-all
