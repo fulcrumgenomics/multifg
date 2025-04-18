@@ -32,5 +32,8 @@ jobs:
           cache: 'poetry'
           python-version: ${{ matrix.PYTHON_VERSION }}
 
+      - name: Install the library
+        run: poetry install -v || poetry install -vvv
+
       - name: Test the library
         run: poetry task check-all
