@@ -30,6 +30,9 @@ code {
     background-color: #f3f3f3;
     color: #666;
 }
+button {
+    color:#0d0a24;
+}
 kbd {
     background-color: var(--color-surface-a10);
     color: var(--color-primary-a0);
@@ -52,14 +55,15 @@ kbd {
     color: #6fa537;
 }
 .side-nav .mqc_loading_warning {
+    height: 0px;
     border-bottom: 1px solid var(--color-surface-a10);
-    color: #ca424c;
+    color: #6fa537;
 }
 .side-nav p {
     color: #fff;
 }
 .side-nav ul.mqc-nav {
-    border-bottom: 1px solid #fff;
+    border-bottom: 1px solid var(--color-surface-a50);
 }
 #side-nav-handle {
     border: 1px solid #fff;
@@ -88,6 +92,22 @@ kbd {
 }
 .side-nav .mqc-nav a.nav-l1 {
     border-top: 1px solid var(--color-surface-a40);
+}
+.side-nav a:hover,
+.side-nav a:focus
+.side-nav a:active {
+    background-color: var(--color-surface-a0);
+}
+.side-nav .mqc-nav a:hover,
+.side-nav .mqc-nav a:focus,
+.side-nav .mqc-nav a:active {
+    background-color: var(--color-surface-a0);
+}
+.side-nav .mqc-nav a.nav-l1:hover,
+.side-nav .mqc-nav a.nav-l1:focus,
+.side-nav .mqc-nav a.nav-l1:active {
+    color: #6fa537;
+    background-color: var(--color-surface-a0);
 }
 .report_comment,
 .mqc-section-comment {

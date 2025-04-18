@@ -9,7 +9,7 @@
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://docs.astral.sh/ruff/)
 
 
-A MultiQC plugin and template for Fulcrum Genomics LLC.
+A MultiQC plugin and template for Fulcrum Genomics.
 
 ## Installation
 

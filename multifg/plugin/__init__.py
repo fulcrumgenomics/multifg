@@ -12,4 +12,4 @@ def multifg_multiqc_plugin_start() -> None:
 
     log = logging.getLogger("multiqc")
 
-    log.info(f"Starting Fulcrum Genomics LLC MultiQC plugin `multifg` version {version}")
+    log.info(f"Starting Fulcrum Genomics MultiQC plugin `multifg` version {version}")

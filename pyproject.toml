@@ -1,7 +1,7 @@
 [project]
 name = "multifg"
 version = "0.1.0"
-description = "A MultiQC plugin and template for Fulcrum Genomics LLC."
+description = "A MultiQC plugin and template for Fulcrum Genomics."
 authors = [{ name = "Fulcrum Genomics LLC", email = "contact@fulcrumgenomics.com" }]
 license = "MIT"
 readme = "README.md"
