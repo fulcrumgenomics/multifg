@@ -8,8 +8,8 @@ def multifg_multiqc_plugin_start() -> None:
 
     version: str = importlib.metadata.version("multifg")
 
-    setattr(config, "multifg_version", version)  # noqa: B010
+    config.software_versions["multifg_version"] = version  # pyright: ignore[reportUnknownMemberType]
 
     log = logging.getLogger("multiqc")
 
-    log.info(f"Starting Fulcrum Genomics LLC MultiQC plugin `multifg` version {version}")
+    log.info(f"Starting Fulcrum Genomics MultiQC plugin `multifg` version {version}")
