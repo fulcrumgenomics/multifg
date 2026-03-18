@@ -9,7 +9,7 @@ on:
   workflow_call:
 
 env:
-  POETRY_VERSION: 2.1.1
+  UV_VERSION: 0.9.5
 
 jobs:
   unit-tests:
@@ -18,22 +18,16 @@ jobs:
       matrix:
         PYTHON_VERSION: ["3.10", "3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
 
-      - name: Install and configure Poetry
-        uses: snok/install-poetry@v1
+      - name: Install uv
+        uses: astral-sh/setup-uv@bd01e18f51369d5a26f1651c3cb451d3417e3bba  # v6.3.1
         with:
-          version: ${{ env.POETRY_VERSION }}
-          installer-parallel: true
-
-      - name: Install Python ${{ matrix.PYTHON_VERSION }}
-        uses: actions/setup-python@v5
-        with:
-          cache: 'poetry'
+          version: ${{ env.UV_VERSION }}
           python-version: ${{ matrix.PYTHON_VERSION }}
-
-      - name: Install the library
-        run: poetry install -v || poetry install -vvv
+          enable-cache: 'true'
+          cache-suffix: ${{ matrix.PYTHON_VERSION }}
 
       - name: Test the library
-        run: poetry task check-all
+        run: |
+          uv run --locked poe check-all

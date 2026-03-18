@@ -5,7 +5,7 @@ on:
     tags: '[0-9]+.[0-9]+.[0-9]+'
 
 env:
-  POETRY_VERSION: 2.1.1
+  UV_VERSION: 0.9.5
 
 jobs:
   on-main-branch-check:
@@ -20,7 +20,7 @@ jobs:
         shell: bash
         run: git config --global remote.origin.followRemoteHEAD never
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
           fetch-depth: 0
 
@@ -44,30 +44,19 @@ jobs:
     needs: unit-tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
           fetch-depth: 0
 
-      - name: Install and configure Poetry
-        uses: snok/install-poetry@v1
+      - name: Install uv
+        uses: astral-sh/setup-uv@bd01e18f51369d5a26f1651c3cb451d3417e3bba  # v6.3.1
         with:
-          version: ${{ env.POETRY_VERSION }}
-          installer-parallel: true
-  
-      - name: Install Python Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          cache: 'poetry'
-          python-version: 3.11
-
-      - name: Install dependencies
-        run: poetry install --no-interaction --no-root --without=dev
-
-      - name: Install project
-        run: poetry install --no-interaction --without=dev
+          version: ${{ env.UV_VERSION }}
+          python-version: "3.11"
+          enable-cache: 'true'
 
       - name: Build package
-        run: poetry build --format=sdist
+        run: uv build --sdist --out-dir dist
 
       - uses: actions/upload-artifact@v4
         with:
@@ -100,7 +89,7 @@ jobs:
       release_body: ${{ steps.git-cliff.outputs.content }}
     steps:
       - name: Checkout the Repository at the Tagged Commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
           fetch-depth: 0
           ref: ${{ github.ref_name }}
