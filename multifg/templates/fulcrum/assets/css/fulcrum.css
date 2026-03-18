@@ -18,25 +18,26 @@
     --color-surface-a40: #6e6d7d;
     --color-surface-a50: #8a8896;
 }
+
+/* ============================================================
+   Base
+   ============================================================ */
+
 body {
     font-family: "Plus Jakarta Sans", "Roboto", "-apple-system", "Segoe UI", "sans-serif";
     color: #fff;
     background-color: var(--color-surface-a0);
 }
-a {
+a,
+a:link,
+a:visited {
     color: var(--color-primary-a0);
 }
-code {
-    background-color: #f3f3f3;
-    color: #666;
-}
-button {
-    color:#0d0a24;
-}
-kbd {
-    background-color: var(--color-surface-a10);
-    color: var(--color-primary-a0);
-}
+
+/* ============================================================
+   Left Navigation
+   ============================================================ */
+
 @media only screen and (min-width: 768px) {
     .side-nav {
         border-right: 1px solid #fff;
@@ -48,16 +49,26 @@ kbd {
 .side-nav h1 {
     border-bottom: 1px solid var(--color-surface-a10);
 }
+.side-nav h1 a {
+    display: block;
+    padding: 0;
+}
 .side-nav h1 .side-nav-banner-fulcrum {
-    height: 70px;
+    width: 70%;
+    margin: 0 auto;
+    padding: 0;
+}
+.side-nav h1 .side-nav-banner-fulcrum svg {
+    width: 100%;
+    height: auto;
 }
 .side-nav .side-nav-title a {
-    color: #6fa537;
+    color: var(--color-primary-a0);
 }
 .side-nav .mqc_loading_warning {
     height: 0px;
     border-bottom: 1px solid var(--color-surface-a10);
-    color: #6fa537;
+    color: var(--color-primary-a0);
 }
 .side-nav p {
     color: #fff;
@@ -66,11 +77,8 @@ kbd {
     border-bottom: 1px solid var(--color-surface-a50);
 }
 #side-nav-handle {
-    border: 1px solid #fff;
+    --bs-border-color: #fff;
     background-color: var(--color-surface-a10);
-    color: #fff;
-}
-#side-nav-handle .glyphicon-triangle-right {
     color: #fff;
 }
 .side-nav .navbar-toggle {
@@ -94,7 +102,7 @@ kbd {
     border-top: 1px solid var(--color-surface-a40);
 }
 .side-nav a:hover,
-.side-nav a:focus
+.side-nav a:focus,
 .side-nav a:active {
     background-color: var(--color-surface-a0);
 }
@@ -106,228 +114,6 @@ kbd {
 .side-nav .mqc-nav a.nav-l1:hover,
 .side-nav .mqc-nav a.nav-l1:focus,
 .side-nav .mqc-nav a.nav-l1:active {
-    color: #6fa537;
+    color: var(--color-primary-a0);
     background-color: var(--color-surface-a0);
-}
-.report_comment,
-.mqc-section-comment {
-    border-left: 5px solid #8eb9dd;
-    background-color: #e8f1f8;
-}
-.footer {
-    background-color: var(--color-surface-a10);
-    border-top: 1px solid #fff;
-    color: #fff;
-}
-.footer a {
-    color: #6fa537;
-}
-::-webkit-scrollbar-thumb {
-    background: var(--color-surface-a30);
-}
-::-webkit-scrollbar-thumb:active {
-    background: var(--color-surface-a50);
-}
-.hc_handle span {
-    background-color: var(--color-surface-a10);
-}
-@media only screen and (max-width: 768px) {
-    .mqc-toolbox {
-        background-color: var(--color-surface-a10);
-        border-bottom: 1px solid #fff;
-    }
-}
-@media only screen and (min-width: 768px) {
-    .mqc-toolbox-wrapper {
-        background-color: var(--color-surface-a10);
-        border-left: 1px solid #fff;
-    }
-}
-.mqc-toolbox-label {
-    background-color: var(--color-surface-a10);
-    color: #fff;
-}
-.mqc-toolbox-label:hover,
-.mqc-toolbox-label:focus,
-.mqc-toolbox-label:active {
-    color: var(--color-surface-a20);
-}
-.mqc-toolbox-header {
-    border-bottom: 1px solid #fff;
-}
-.mqc-toolbox-buttons li a {
-    color: #6fa537;
-    background-color: var(--color-surface-a10);
-    border-right: 1px solid #fff;
-}
-.mqc-toolbox-buttons li a:hover,
-.mqc-toolbox-buttons li a.active {
-    color: var(--color-primary-a0);
-    background-color: var(--color-surface-a10);
-    border: 1px solid #fff;
-}
-.mqc-toolbox-buttons li .in_use {
-    color: var(--color-primary-a0);
-    border: 3px solid #5bc0de;
-    border-right: 1px solid #0d0a24;
-}
-.mqc-toolbox-buttons li a.active {
-    border-right: 1px solid #0d0a24;
-}
-.mqc-toplink,
-.mqc-toplink:visited {
-    background-color: var(--color-surface-a10);
-    color: #fff;
-}
-.mqc-toplink:hover,
-.mqc-toplink:focus {
-    color: var(--color-primary-a20);
-}
-.mqc_filters li:hover {
-    background-color: #dedede;
-}
-.mqc_switch_wrapper .mqc_switch {
-    border: 1px solid #fff;
-    background-color: var(--color-surface-a10);
-}
-.mqc_switch_wrapper .off::after,
-.mqc_switch_wrapper .on::before {
-    border: 6px solid #fff;
-}
-.mqc_switch_wrapper .on {
-    background-color: #5bc0de;
-    color: #fff;
-}
-.mqc_filter_section hr {
-    border-top: 1px solid #fff;
-}
-.mqc_filter_section p {
-    color: #666;
-}
-.mqc_filter_section .text-danger {
-    color: #a94442;
-}
-.mqc_filter_section p a {
-    color: #6fa537;
-}
-.mqc_filter_section p .btn {
-    color: var(--color-primary-a0);
-}
-.mqc_filter_section .text-success {
-    color: #3c763d;
-}
-#mqc_renamesamples_bulk_collapse {
-    border-top: 1px solid #fff;
-}#mqc_renamesamples_bulk_form textarea {
-    color: #fff;
-}
-.f_text {
-    border-bottom: 1px solid #fff;
-}
-.f_text:focus {
-    background-color: var(--color-surface-a20);
-}
-#mqc_exportplots blockquote {
-    border-left: 2px solid #fffccc;
-    color: #666;
-}
-#mqc_exportplots .nav-tabs {
-    border-color: #fffccc;
-}
-#mqc_exportplots .nav-tabs li a {
-    background-color: var(--color-surface-a10);
-    border-color: #fffccc;
-    color: #fff;
-}
-#mqc_exportplots .nav-tabs li.active a {
-    background-color: var(--color-surface-a10);
-    color: #6fa537;
-}
-#mqc-save-success {
-    color: #3c763d;
-    background-color: var(--color-surface-a10);
-}
-#mqc-cleared-success {
-    color: #a94442;
-    background-color: var(--color-surface-a10);
-}
-#mqc_about blockquote {
-    border-left: 2px solid #fffccc;
-    color: #666;
-}
-.table.mqc_table > thead > tr > th {
-    -webkit-box-shadow: inset 0px -2px 0px 0 #ddd;
-    -moz-box-shadow: inset 0px -2px 0px 0 #ddd;
-    box-shadow: inset 0px -2px 0px 0 #ddd;
-}
-.mqc_table thead th,
-.mqc_table thead td {
-    background-color: var(--color-surface-a10);
-}
-.mqc_table thead th.tablesorter-headerAsc,
-.mqc_table thead th.tablesorter-headerDesc {
-    background-color: var(--color-surface-a10);
-    color: #1ca8dd;
-    border-bottom: 2px solid #1ca8dd;
-}
-.mqc-table-expand {
-    color: #fff;
-    background-color: var(--color-surface-a10);
-}
-.mqc-table-expand:hover,
-.mqc-table-expand:focus,
-.mqc-table-expand:active {
-    background-color: var(--color-surface-a10);
-}
-tbody .sorthandle {
-    color: #fff;
-}
-.mqc_config_modal_table tbody .sorthandle {
-    color: #fff;
-}
-.mqc_table .bar {
-    background-color: var(--color-surface-a10);
-}
-.mqc_mplplot {
-    border: 1px solid #0d0a24;
-}
-.hc-plot.not_rendered {
-    background-color: var(--color-surface-a10);
-}
-.hc-plot.not_rendered small {
-    color: #fff;
-}
-.hc-plot-wrapper {
-    border: 1px solid #0d0a24;
-}
-.hc-plot-handle {
-    background-color: var(--color-surface-a10);
-    cursor: row-resize;
-    border-top: 1px solid #0d0a24;
-    border-bottom: 2px solid white;
-}
-.hc-plot-handle span {
-    background-color: var(--color-surface-a10);
-}
-.hc-plot-handle:hover {
-    background-color: #cdcdcd;
-}
-.hc-plot-handle:hover span {
-    background-color: var(--color-surface-a10);
-}
-.beeswarm-hovertext {
-    border-left: 2px solid #46b8da;
-    border-bottom: 1px solid #0d0a24;
-    background-color: #d9edf7;
-    color: #31708f;
-}
-.beeswarm-plot:nth-child(odd) {
-    background-color: var(--color-surface-a10);
-}
-.mqc_versions_table tbody:nth-child(even) {
-    background-color: #f2f2f2;
-}
-.created-with-multiqc {
-    color: #ffffff;
-    font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif;
 }
