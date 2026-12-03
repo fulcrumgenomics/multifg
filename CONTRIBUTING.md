@@ -1,114 +1,101 @@
 # Development and Testing
 
+## Setup
+
+Install [uv](https://docs.astral.sh/uv/), then install the library and its development tools:
+
+```bash
+uv sync
+```
+
 ## Primary Development Commands
 
 To check and resolve linting issues in the codebase, run:
 
-```console
+```bash
 uv run ruff check --fix
 ```
 
 To check and resolve formatting issues in the codebase, run:
 
-```console
+```bash
 uv run ruff format
 ```
 
 To check the unit tests in the codebase, run:
 
-```console
+```bash
 uv run pytest
 ```
 
 To check the typing in the codebase, run:
 
-```console
-uv run mypy
+```bash
+uv run mypy && uv run basedpyright
 ```
 
 To generate a code coverage report after testing locally, run:
 
-```console
+```bash
 uv run coverage html
 ```
 
-To check the lock file is up to date:
+To check the lock file is up-to-date:
 
-```console
+```bash
 uv lock --check
 ```
 
+## Previewing the Template
+
+Render a report with the `fulcrum` template from any MultiQC-compatible data, such as the [MultiQC test data](https://github.com/MultiQC/test-data), and open it in a browser:
+
+```bash
+uv run multiqc --template fulcrum --force --outdir report/ path/to/data/
+```
+
+The template's files live in `multifg/templates/fulcrum/`, and its styles in `assets/css/fulcrum.css` build on MultiQC's Bootstrap variables.
+
 ## Shortcut Task Commands
 
-###### For Running Individual Checks
+### For Running Individual Checks
 
-```console
+```bash
+uv run poe check-lock
+uv run poe check-pyproject
 uv run poe check-format
 uv run poe check-lint
 uv run poe check-tests
 uv run poe check-typing
 ```
 
-###### For Running All Checks
+### For Running All Checks
 
-```console
+```bash
 uv run poe check-all
 ```
 
-###### For Running Individual Fixes
+### For Running Individual Fixes
 
-```console
+```bash
 uv run poe fix-format
 uv run poe fix-lint
 ```
 
-###### For Running All Fixes
+### For Running All Fixes
 
-```console
+```bash
 uv run poe fix-all
 ```
 
-###### For Running All Fixes and Checks
+### For Running All Fixes and Checks
 
-```console
+```bash
 uv run poe fix-and-check-all
 ```
 
-## Creating a release on PyPI
+## Releasing
 
-> [!NOTE]
-> This project follows [Semantic Versioning](https://semver.org/), aka SemVer. In brief:
->
-> - MAJOR version when you make incompatible API changes
-> - MINOR version when you add functionality in a backwards compatible manner
-> - PATCH version when you make backwards compatible bug fixes
-
-> [!IMPORTANT]
-> Consider editing the changelog if there are any errors or necessary enhancements.
-
-1. Clone the repository recursively, ensure you are on the main branch, and that the working directory is clean.
-2. Check out a new branch to prepare the library for release.
-3. Bump the version of the library to the desired SemVer, e.g.:
-    ```console
-    # Increment the minor segment
-    uv version --bump minor
-
-    # Update to a specific version number
-    uv version 0.2.0
-    ```
-5. Commit the version bump changes with a Git commit message like `chore(release): bump to #.#.#`.
-6. Push the commit, open a PR, ensure tests pass, and seek reviews.
-7. Squash merge the PR into the `main` branch.
-8. Tag the new commit on the main branch with the bumped version number.
-
-> [!WARNING]
-> The tag **must** be a valid SemVer version number and **must** match the version set in (3). The [publishing GitHub Action](.github/workflows/publish_multifg.yml) is activated by a new tag on the `main` branch containing a valid SemVer version.
-
-GitHub Actions will take care of the remainder of the deployment and release process:
-
-1. Unit tests will be re-run.
-2. A source distribution will be built.
-3. A multi-arch multi-Python wheel (binary) distributions will be built.
-4. Assets will be deployed to PyPi with the new version.
-5. A [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/)-aware changelog will be drafted.
-6. A GitHub release will be created with the new version tag and the drafted changelog.
+Commit titles follow [Conventional Commits](https://www.conventionalcommits.org), which group the release notes.
+To release, merge a pull request titled `chore(release): bump to X.Y.Z` that sets the version in `pyproject.toml`, then tag its commit on `main` with `X.Y.Z` and push the tag.
+The `publish_multifg.yml` workflow then tests, builds, and verifies the package, publishes it to PyPI, and makes a GitHub release with notes from [git-cliff](https://git-cliff.org).

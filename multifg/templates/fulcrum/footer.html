@@ -1,0 +1,4 @@
+{% set fg_versions = config.software_versions.get("multifg", {}) %}
+<p>This report generated with <a href="http://multiqc.info" target="_blank">MultiQC</a> v{{ config.version }}.</p>
+<p>This report templated with <a href="https://fulcrumgenomics.com/">Fulcrum Genomics</a> plugin <a href="https://github.com/fulcrumgenomics/multifg">multifg</a>{% if "multifg_version" in fg_versions %} v{{ fg_versions["multifg_version"][0] }}{% endif %}.</p>
+<p>Visit us at <a href="https://fulcrumgenomics.com/">Fulcrum Genomics</a> to learn more about how we can power your bioinformatics with MultiQC and beyond.</p>
