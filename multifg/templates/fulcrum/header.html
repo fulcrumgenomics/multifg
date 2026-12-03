@@ -4,6 +4,7 @@
     <img
       src="data:{{ get_mime_type(config.custom_logo_dark or config.custom_logo) }};base64,{{ include_file(config.custom_logo_dark or config.custom_logo, b64=True) }}"
       title="{{ config.custom_logo_title if config.custom_logo_title is not none }}"
+      alt="{{ config.custom_logo_title or 'Report logo' }}"
       class="custom_logo"
       {% if config.custom_logo_width is not none %}style="width: {{ config.custom_logo_width }}px;"{% endif %}
     />
