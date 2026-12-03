@@ -1,4 +1,4 @@
-/* Fulcrum brand from the flat logo: green #38b44a and blue #26a8e0, on navy #0d0a24. */
+/* Fulcrum brand from the flat logo and website: green #38b44a and blue #26a8e0, on indigo #160052. */
 /* Each a10 to a50 step mixes the brand color 12% further toward white. */
 :root {
     --color-primary-rgb: 56, 180, 74;
@@ -9,32 +9,32 @@
     --color-primary-a40: #98d8a1;
     --color-primary-a50: #afe1b7;
 
-    --color-surface-a0: #0d0a24;
-    --color-surface-a10: #232339;
-    --color-surface-a20: #3b3a4f;
-    --color-surface-a30: #545365;
-    --color-surface-a40: #6e6d7d;
-    --color-surface-a50: #8a8896;
+    --color-surface-a0: #0b0733;
+    --color-surface-a10: #160052;
+    --color-surface-a20: #2a1c6a;
+    --color-surface-a30: #3e3280;
+    --color-surface-a40: #5a5096;
+    --color-surface-a50: #7d75ad;
 
     --color-blue: #26a8e0;
     --color-text: #ebe9f3;
 }
 
 [data-bs-theme="dark"] {
-    --bs-body-font-family: "Plus Jakarta Sans", "Roboto", -apple-system, "Segoe UI", sans-serif;
+    --bs-body-font-family: "Inter", -apple-system, "Segoe UI", "Roboto", sans-serif;
 
     --bs-body-color: var(--color-text);
     --bs-body-color-rgb: 235, 233, 243;
     --bs-body-bg: var(--color-surface-a0);
-    --bs-body-bg-rgb: 13, 10, 36;
+    --bs-body-bg-rgb: 11, 7, 51;
     --bs-secondary-color: rgba(235, 233, 243, 0.75);
     --bs-secondary-color-rgb: 235, 233, 243;
     --bs-secondary-bg: var(--color-surface-a10);
-    --bs-secondary-bg-rgb: 35, 35, 57;
+    --bs-secondary-bg-rgb: 22, 0, 82;
     --bs-tertiary-color: rgba(235, 233, 243, 0.5);
     --bs-tertiary-color-rgb: 235, 233, 243;
-    --bs-tertiary-bg: #2f2e45;
-    --bs-tertiary-bg-rgb: 47, 46, 69;
+    --bs-tertiary-bg: #1f0d62;
+    --bs-tertiary-bg-rgb: 31, 13, 98;
 
     --bs-border-color: var(--color-surface-a20);
     --bs-border-color-translucent: rgba(235, 233, 243, 0.12);
@@ -46,7 +46,7 @@
     --bs-primary-border-subtle: #1e4e33;
 
     --bs-secondary-text-emphasis: var(--color-surface-a50);
-    --bs-secondary-bg-subtle: #15122e;
+    --bs-secondary-bg-subtle: #110541;
     --bs-secondary-border-subtle: var(--color-surface-a20);
 
     --bs-info-text-emphasis: #9dd8f1;
@@ -55,7 +55,7 @@
 
     --bs-light-bg-subtle: var(--color-surface-a20);
     --bs-light-border-subtle: var(--color-surface-a30);
-    --bs-dark-bg-subtle: #120f2b;
+    --bs-dark-bg-subtle: #0f0640;
     --bs-dark-border-subtle: var(--color-surface-a10);
 
     --bs-link-color: var(--color-primary-a0);
@@ -68,9 +68,38 @@
     --bs-highlight-bg: #1e4e33;
 
     --bs-focus-ring-color: rgba(var(--color-primary-rgb), 0.35);
+
+    --bs-border-radius: 8px;
+    --bs-border-radius-sm: 6px;
+    --bs-border-radius-lg: 12px;
+}
+
+#page_title {
+    color: var(--color-primary-a0);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+#page_title small {
+    color: var(--color-blue);
+    font-weight: 500;
+}
+.mainpage h2 {
+    color: var(--color-primary-a0);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+.mainpage h3 {
+    font-weight: 600;
+    letter-spacing: -0.2px;
+}
+.mainpage table td {
+    font-variant-numeric: tabular-nums;
 }
 
 [data-bs-theme="dark"] .btn-primary {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
     --bs-btn-color: var(--color-surface-a0);
     --bs-btn-bg: var(--color-primary-a0);
     --bs-btn-border-color: var(--color-primary-a0);
