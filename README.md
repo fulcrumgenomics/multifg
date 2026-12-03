@@ -42,10 +42,6 @@ report_header_info:
   - Sequencing Platform: "NovaSeq X"
 ```
 
-## The MultiQC Plugin
-
-While `multifg` is installed, every MultiQC run, with any template, lists `multifg` under Software Versions and turns off MultiQC's AI features.
-
 ## Development and Testing
 
 See the [contributing guide](./CONTRIBUTING.md) for more information.
