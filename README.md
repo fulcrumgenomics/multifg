@@ -27,9 +27,9 @@ multiqc --template fulcrum ./path-to-data
 
 The `fulcrum` template renders a dark report in the Fulcrum Genomics palette:
 
-- The report is self-contained: its font and logo are embedded, so it opens offline and makes no network requests.
-- The dark theme always applies, whatever light or dark setting the reader's system uses.
-- The usual MultiQC header options are supported, such as `title`, `subtitle`, `intro_text`, `report_comment`, `report_header_info`, and `custom_logo`.
+- Self-contained: the font and logo are embedded, so reports open offline.
+- Always dark, whatever the reader's system theme.
+- Supports MultiQC's header options, such as `title`, `subtitle`, and `report_comment`.
 
 For example, with this `multiqc_config.yaml`:
 
