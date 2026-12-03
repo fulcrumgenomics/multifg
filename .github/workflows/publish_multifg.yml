@@ -122,7 +122,7 @@ jobs:
           expected = [
               "base.html", "fonts.html", "footer.html", "header.html", "nav.html",
               "assets/css/fulcrum.css", "assets/img/logo.svg", "assets/fonts/OFL.txt",
-              "assets/fonts/PlusJakartaSans-latin.woff2",
+              "assets/fonts/Inter-latin.woff2",
           ]
           missing = [name for name in expected if not (template / name).is_file()]
           assert not missing, f"missing template files: {missing}"
