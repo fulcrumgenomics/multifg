@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+    {% include 'head.html' %}
+    {% include 'includes.html' %}
+
+    <style type="text/css">
+      {{ include_file('assets/css/fulcrum.css') }}
+    </style>
+  </head>
+  <body>
+    {% include 'nav.html' %}
+    {% include 'toolbox.html' %}
+
+    <div class="mainpage">
+      <div class="p-4 pe-5">
+        {% include 'header.html' %}
+        {% include 'general_stats.html' %}
+        {% include 'content.html' %}
+      </div>
+      <div class="footer border-top py-3 mt-5">
+        <div class="container-fluid">{% include 'footer.html' %}</div>
+      </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+
+    <div class="toast d-none" id="toast-template" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <span class="me-2 toast-icon"></span>
+        <strong class="me-auto toast-heading"></strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body"></div>
+    </div>
+
+    {% include 'foot.html' %}
+  </body>
+</html>

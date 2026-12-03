@@ -9,7 +9,7 @@ def multifg_multiqc_plugin_start() -> None:
     version: str = importlib.metadata.version("multifg")
 
     config.software_versions.setdefault("multifg", {})["multifg_version"] = [version]
-    config.update({"template_dark_mode": True, "no_ai": True})
+    config.no_ai = True
 
     log = logging.getLogger("multiqc")
 
