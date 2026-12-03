@@ -8,24 +8,31 @@ on:
       - "!**"
   workflow_call:
 
+permissions: {}
+
 env:
   UV_VERSION: 0.9.5
 
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     strategy:
       matrix:
         PYTHON_VERSION: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@bd01e18f51369d5a26f1651c3cb451d3417e3bba  # v6.3.1
+        uses: astral-sh/setup-uv@bd01e18f51369d5a26f1651c3cb451d3417e3bba  # v6.3.1  # zizmor: ignore[cache-poisoning]
         with:
           version: ${{ env.UV_VERSION }}
           python-version: ${{ matrix.PYTHON_VERSION }}
-          enable-cache: 'true'
+          # Tag runs feed the release, so they skip the cache.
+          enable-cache: ${{ !startsWith(github.ref, 'refs/tags/') }}
           cache-suffix: ${{ matrix.PYTHON_VERSION }}
 
       - name: Test the library

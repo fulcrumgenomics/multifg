@@ -4,12 +4,16 @@ on:
   push:
     tags: '[0-9]+.[0-9]+.[0-9]+'
 
+permissions: {}
+
 env:
   UV_VERSION: 0.9.5
 
 jobs:
   on-main-branch-check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       on_main: ${{ steps.contains_tag.outputs.retval }}
     steps:
@@ -22,9 +26,10 @@ jobs:
 
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
+          persist-credentials: false
           fetch-depth: 0
 
-      - uses: rickstaa/action-contains-tag@v1
+      - uses: rickstaa/action-contains-tag@a9ff27d505ba2bf074a2ebb48b208e76d35ff308  # v1.2.10
         id: contains_tag
         with:
           reference: "main"
@@ -32,20 +37,27 @@ jobs:
 
   unit-tests:
     needs: on-main-branch-check
+    permissions:
+      contents: read
     if: ${{ needs.on-main-branch-check.outputs.on_main == 'true' }}
     uses: "./.github/workflows/tests.yml"
 
   build-wheels:
     needs: unit-tests
+    permissions:
+      contents: read
     uses: "./.github/workflows/wheels.yml"
 
   build-sdist:
     name: build source distribution
     needs: unit-tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Install uv
@@ -53,12 +65,12 @@ jobs:
         with:
           version: ${{ env.UV_VERSION }}
           python-version: "3.11"
-          enable-cache: 'true'
+          enable-cache: 'false'
 
       - name: Build package
         run: uv build --sdist --out-dir dist
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: multifg-sdist
           path: dist/*.tar.gz
@@ -70,13 +82,13 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
         with:
           path: packages
           pattern: 'multifg-*'
           merge-multiple: true
 
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
         with:
           packages-dir: packages/
           skip-existing: true
@@ -85,17 +97,20 @@ jobs:
   make-changelog:
     runs-on: ubuntu-latest
     needs: publish-to-pypi
+    permissions:
+      contents: read
     outputs:
       release_body: ${{ steps.git-cliff.outputs.content }}
     steps:
       - name: Checkout the Repository at the Tagged Commit
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
+          persist-credentials: false
           fetch-depth: 0
           ref: ${{ github.ref_name }}
 
       - name: Generate a Changelog
-        uses: orhun/git-cliff-action@v4
+        uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff  # v4.9.1
         id: git-cliff
         with:
           config: pyproject.toml
@@ -113,7 +128,7 @@ jobs:
     steps:
       - name: Create Draft Release
         id: create_release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65  # v2.6.2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
