@@ -1,5 +1,6 @@
 data/
 *.html
+!multifg/templates/**/*.html
 .DS_Store
 .vscode/
 

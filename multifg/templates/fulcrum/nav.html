@@ -1,0 +1,84 @@
+<div class="side-nav-wrapper sticky-top">
+  <div class="side-nav">
+    <!-- Logo -->
+    <h1 class="side-nav-logo">
+        <a href="https://fulcrumgenomics.com/">
+            <p class="side-nav-banner-fulcrum">{{ include_file('assets/img/bug_and_banner.svg') }}</p>
+        </a>
+    </h1>
+    <!-- Burger menu toggle -->
+    <button
+      type="button"
+      class="navbar-toggler d-md-none"
+      data-bs-toggle="collapse"
+      data-bs-target="#mqc-nav-collapse"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      {{ material_icon('mdi:menu', 24) }}
+    </button>
+
+    <p class="mqc_loading_warning text-center text-danger">Loading report..</p>
+
+    <div class="collapse navbar-collapse d-md-block" id="mqc-nav-collapse">
+      <!-- Toolbox items for mobile navigation -->
+      <p class="mobile-nav-toolbox-btns d-md-none text-center my-1 mx-2">
+        <a href="#mqc_cols" class="btn btn-sm btn-outline-secondary mb-2">
+          {{ material_icon('mdi:pin', 18) }} Highlight
+        </a>
+        <a href="#mqc_renamesamples" class="btn btn-sm btn-outline-secondary mb-2">
+          {{ material_icon('mdi:format-text', 18) }} Rename
+        </a>
+        <a href="#mqc_hidesamples" class="btn btn-sm btn-outline-secondary mb-2">
+          {{ material_icon('mdi:eye-off', 18) }} Show / Hide
+        </a>
+        <a href="#mqc_exportplots" class="btn btn-sm btn-outline-secondary mb-2">
+          {{ material_icon('mdi:download', 18) }} Export
+        </a>
+        <a href="#mqc_saveconfig" class="btn btn-sm btn-outline-secondary mb-2">
+          {{ material_icon('mdi:content-save', 18) }} Settings
+        </a>
+        <a href="#mqc_citations" class="btn btn-sm btn-outline-secondary mb-2">
+          {{ material_icon('mdi:school', 18) }} Citations
+        </a>
+        <a href="#mqc_about" class="btn btn-sm btn-outline-secondary mb-2">
+          {{ material_icon('mdi:help-circle', 18) }} About
+        </a>
+      </p>
+
+      <ul class="mqc-nav">
+        {% if not config.skip_generalstats %}
+          <li>
+            <a href="#general_stats" class="nav-l1">General Stats</a>
+          </li>
+        {% endif -%}
+        {% for m in report.modules %}
+          {% if not m.hidden %}
+            {% if m.sections | length > 0 %}
+              <li>
+                <a href="#{{ m.anchor }}" class="nav-l1">{{ m.name }}</a>
+                <ul>
+                  {% if m.sections | length > 1 -%}
+                    {% for s in m.sections -%}
+                      {% if s['print_section'] %}
+                        {% if s['name'] is not none and s['name'] | length > 0 %}
+                          <li>
+                            <a href="#{{ s['anchor'] }}" class="nav-l2">{{ s['name']|striptags }}</a>
+                          </li>
+                        {% endif %}
+                      {% endif %}
+                    {%- endfor %}
+                  {% endif %}
+                </ul>
+              </li>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <!-- Nav Width Toggle Button -->
+  <div id="side-nav-handle" class="rounded-end border border-start-0 d-none d-sm-block">
+    {{ material_icon('mdi:chevron-left', 16) }}
+  </div>
+</div>
