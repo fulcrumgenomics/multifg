@@ -9,6 +9,8 @@
 
 A MultiQC plugin and report template for Fulcrum Genomics.
 
+![Top of an RNA-seq report in the fulcrum template, with a sidebar, header, General Statistics table, and STAR alignment plot](https://raw.githubusercontent.com/fulcrumgenomics/multifg/main/.github/img/fulcrum_report.png)
+
 ## Installation
 
 The package can be installed with `pip`:
